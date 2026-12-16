@@ -1,0 +1,50 @@
+{
+  "name": "soramaru-chat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.12" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:site": "node scripts/site.mjs",
+    "test:identity": "firebase emulators:exec --config firebase.json --only auth --project demo-soramaru 'node tests/identity.mjs'",
+    "test:worker": "node tests/worker.mjs",
+    "test:experience": "node tests/experience.mjs && node tests/community.mjs",
+    "test:growth": "node tests/migration.mjs && node tests/growing.mjs && node tests/notifications.mjs && node tests/friends.mjs && node tests/shop.mjs && node tests/mobile.mjs && node tests/offline.mjs && node tests/outfits.mjs",
+    "db:generate": "drizzle-kit generate --dialect sqlite --schema ./db/schema.ts --out ./drizzle",
+    "assets": "node scripts/bake.mjs",
+    "parts": "node --env-file-if-exists=.env scripts/export-parts.mjs",
+    "start": "node --env-file-if-exists=.env server/main.ts",
+    "setup:llm": "bash scripts/setup-llm.sh",
+    "check": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 tests/*.test.ts",
+    "test:browser": "node tests/browser.mjs",
+    "test:history": "node tests/history.mjs",
+    "test:motion": "node tests/motion.mjs",
+    "test:visual": "node tests/visual.mjs && node tests/angles.mjs",
+    "test:recovery": "node tests/recovery.mjs",
+    "test:performance": "node tests/performance.mjs",
+    "test:stability": "node tests/performance.mjs --stability",
+    "test:local": "node tests/local.mjs",
+    "test:model": "node tests/model.mjs"
+  },
+  "dependencies": {
+    "@block65/webcrypto-web-push": "2.0.0",
+    "@firebase/app": "0.16.8",
+    "@firebase/auth": "1.13.13",
+    "@fontsource/zen-maru-gothic": "5.3.2",
+    "stripe": "23.3.0",
+    "three": "0.187.0"
+  },
+  "overrides": { "@esbuild-kit/core-utils": { "esbuild": "$esbuild" } },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/three": "0.187.0",
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "0.45.4",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261208.1",
+    "playwright": "1.66.0",
+    "typescript": "7.0.2"
+  }
+}

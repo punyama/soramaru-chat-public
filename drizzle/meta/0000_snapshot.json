@@ -1,0 +1,158 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "f0aaaff6-9584-47f6-aeb8-e9641b26f356",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "growth_record": {
+      "name": "growth_record",
+      "columns": {
+        "space": {
+          "name": "space",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "owner": {
+          "name": "owner",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "peer": {
+          "name": "peer",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tag": {
+          "name": "tag",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "at": {
+          "name": "at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "growth_owner": {
+          "name": "growth_owner",
+          "columns": [
+            "space",
+            "kind",
+            "owner",
+            "at"
+          ],
+          "isUnique": false
+        },
+        "growth_peer": {
+          "name": "growth_peer",
+          "columns": [
+            "space",
+            "kind",
+            "peer",
+            "at"
+          ],
+          "isUnique": false
+        },
+        "growth_due": {
+          "name": "growth_due",
+          "columns": [
+            "space",
+            "kind",
+            "tag",
+            "at"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "growth_record_space_kind_id_pk": {
+          "columns": [
+            "space",
+            "kind",
+            "id"
+          ],
+          "name": "growth_record_space_kind_id_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "growth_json": {
+          "name": "growth_json",
+          "value": "json_valid(\"growth_record\".\"data\")"
+        }
+      }
+    },
+    "growth_revision": {
+      "name": "growth_revision",
+      "columns": {
+        "space": {
+          "name": "space",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "rev": {
+          "name": "rev",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "growth_epoch": {
+          "name": "growth_epoch",
+          "value": "\"growth_revision\".\"rev\" >= 0"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}
